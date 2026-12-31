@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru" style="background:#160d22;color-scheme:dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>С Новым годом!</title>
+<meta name="description" content="Подарок: оформление для стримов Кортика и Китрока">
+<meta property="og:title" content="С Новым годом!">
+<meta property="og:description" content="Подарок: оформление для стримов Кортика и Китрока">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trayhard.github.io/podarok/">
+<meta property="og:image" content="https://trayhard.github.io/podarok/art/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ui/gong.svg">
+<link rel="preload" href="ui/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+<body class="shut">
+<header id="gift">
+  <div class="scene"><img src="art/gift.webp" alt="Кортик и Китрок у ёлки, под ёлкой подарок" fetchpriority="high"><img class="after" src="art/gift-open.webp" alt=""></div>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="wish"><h1>С Новым годом!</h1><button type="button" class="main" id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4H3zM5 12h14v9H5zM12 8v13M12 8S10 3 7.500 3.500 7 8 12 8zM12 8s2-5 4.500-4.500S17 8 12 8z"/></svg>Открыть подарок</button><p>Это оформление для твоих стримов</p></div>
+</header>
+<main id="inside" hidden>
+  <section id="kortik"><div class="in"><h2>Кортик</h2><p>Шесть сцен. Имена, чат и сбор обновляются сами</p><div class="show" data-who="kortik"></div></div></section>
+  <section id="kitrok"><div class="in"><h2>Китрок</h2><p>Свои сцены, свой чат, свои надписи</p><div class="show" data-who="kitrok"></div></div></section>
+  <section id="panel"><div class="in"><h2>Панель прямо в OBS</h2><p>Она здесь настоящая. Нажимай, экран рядом сразу меняется</p><div class="desk"><div class="show" data-who="any"></div><iframe id="dock" title="Панель «Гонг»"></iframe></div></div></section>
+  <section id="take"><div class="in"><h2>Забирай</h2>
+    <a class="main" id="load" href="https://github.com/TrayHard/podarok/releases/download/gong/Gong-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20h16"/></svg>Скачать «Гонг»<small>1,7 ГБ, Windows</small></a>
+    <p class="phone">Скачивать нужно на компьютере, с которого стримишь</p>
+    <ol>
+      <li><div class="pic file"><img src="ui/gong.svg" alt="">Gong-Setup.exe</div><p><b>1</b><span>Запусти файл<small>Только не во время стрима</small></span></p></li>
+      <li><div class="pic"><div class="win"><h3>Система Windows защитила ваш компьютер</h3>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения.<u class="hit">Подробнее</u><i>Не выполнять</i></div></div><p><b>2</b><span>Нажми «Подробнее»<small>Windows не знает программу без платной подписи</small></span></p></li>
+      <li><div class="pic"><div class="win"><h3>Система Windows защитила ваш компьютер</h3>Приложение: Gong-Setup.exe<br>Издатель: Неизвестный издатель<i class="hit">Выполнить в любом случае</i><i>Не выполнять</i></div></div><p><b>3</b><span>Нажми «Выполнить в любом случае»<small>Дальше программа сама ведёт за руку, пять шагов</small></span></p></li>
+    </ol>
+    <ul class="calm"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 010 10H9M8 5L4 9l4 4"/></svg>Прежние сцены целы, вернуть всё как было можно одной кнопкой</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg>Нет такой кнопки? Ничего в Windows не выключай, просто напиши мне</li></ul>
+  </div></section>
+</main>
+<dialog id="window" aria-label="Окно аукциона"><button type="button" aria-label="Закрыть" title="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div></div></dialog>
+<script src="scenes/scenes.js"></script>
+<script type="module" src="page.js"></script>
+</html>

@@ -1,0 +1,34 @@
+/* The chat of both channels. The page of OBS is 544 wide and is cut from above, so everything stands on the bottom. The show of the scenes (scenes/scene.js) takes this file too. */
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000}
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-condensed-latin-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;unicode-range:U+100-2AF,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-condensed-cyrillic-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;unicode-range:U+460-48F,U+492-4AF,U+4B2-52F}
+.talk{position:relative;height:100%;overflow:hidden;font:620 30px/37px Sofia,"Segoe UI",sans-serif;color:#f3e8cf;-webkit-mask:linear-gradient(#0000,#000 44px)}
+.talk *{box-sizing:border-box}
+.talk .list{position:absolute;left:0;right:0;bottom:0;padding-bottom:4px}
+.talk .line{margin-top:6px;overflow-wrap:anywhere}
+.talk .by{display:inline-block;max-width:100%;padding:9px 16px;margin:-9px -16px;vertical-align:bottom;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.talk .alone .by{vertical-align:middle}
+.talk .name{font-weight:850}
+.talk .from,.talk .role{display:inline-block;width:27px;height:27px;margin-right:7px;vertical-align:-5px;background:center/contain no-repeat}
+.talk .badge{height:25px;margin-right:6px;vertical-align:-4px}
+.talk .emote{height:38px;min-width:38px;max-width:150px;margin:-4px 2px;vertical-align:-8px;object-fit:contain}
+.talk .alone .said{font-size:50px;line-height:60px}.talk .alone .emote{height:64px;min-width:64px;max-width:240px;margin:2px 3px 0;vertical-align:-16px}
+.talk .word{margin:0 .15em}.talk .word:empty{display:none}
+
+/* Money: a plate like that of the counters, but of the night: a paper one runs into the paper sheets above the chat */
+.talk .paid{margin:10px 8px 4px 0;padding:5px 5px 8px 14px;border-radius:7px;background:#40295a;color:#f3e8cf}
+.talk .bill{display:flex;align-items:center;gap:10px}.talk .bill .by{flex:1;min-width:0}
+.talk .money{max-width:62%;padding:0 12px;border-radius:5px;background:#21142f;color:#f0c659;font-size:32px;line-height:42px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.talk .paid .said{display:block;margin-right:9px}.talk .paid .said:empty{display:none}.talk .paid:has(.said:empty){padding-bottom:5px}
+
+/* Kitrok's chat lies over the game: every letter carries its own dark edge, and the whole line one soft shade (as a filter: the shade of a letter would dim its neighbour). A layer of its own keeps that shade ready: without it a fast chat drew 3 times fewer frames */
+.talk.kitrok{color:#f4efe2;letter-spacing:.012em}.kitrok .list{left:3px;right:3px}
+.kitrok .line{text-shadow:2px 0 #06171b,-2px 0 #06171b,0 2px #06171b,0 -2px #06171b,1.5px 1.5px #06171b,-1.5px 1.5px #06171b,1.5px -1.5px #06171b,-1.5px -1.5px #06171b}.kitrok .line:not(.paid){filter:drop-shadow(0 0 3px #06171b) drop-shadow(0 0 4px #06171bd9);will-change:transform}
+.kitrok .paid{margin-left:-3px;margin-right:-3px;border-radius:12px;background:#17363d;color:#e8dcc4;text-shadow:none}.kitrok .money{border-radius:9px;background:#04161a;color:#5fd3c2}
+
+.talk .youtube{background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1.4" y="4" width="21.2" height="16" rx="5" fill="%23e03a34" stroke="%2306171b" stroke-width="1.2"/><path d="M9.8 8.3v7.4l6.2-3.7z" fill="%23fff"/></svg>')}
+.talk .twitch{background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.2 1.4 2.4 5.6v13h4.8v4l4-4h3.2l7.2-7.2v-10z" fill="%238f5cf0" stroke="%2306171b" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.4 3.6h12v6.9l-3.2 3.2h-3.4L9.9 16.6v-2.9H7.4z" fill="%23fff"/><path d="M11.4 6v4.8M15.8 6v4.8" stroke="%238f5cf0" stroke-width="2"/></svg>')}
+.talk .owner{background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2.5 6.5 7.4 11 12 3.5l4.6 7.5 4.9-4.5-2 13h-15z" fill="%23efc04f" stroke="%2306171b" stroke-width="1.2" stroke-linejoin="round"/></svg>')}
+.talk .mod{background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1.8 20.6 5v6.4c0 5-3.4 8.9-8.6 10.8-5.2-1.9-8.6-5.8-8.6-10.8V5z" fill="%2337a884" stroke="%2306171b" stroke-width="1.2"/><path d="m7.8 11.8 3 3 5.4-6" fill="none" stroke="%23fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
+.talk .vip{background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.5 3.5h11L22.4 10 12 21.6 1.6 10z" fill="%23d777b4" stroke="%2306171b" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.6 10h18.8M8.4 10 12 20l3.6-10L12 4z" fill="none" stroke="%23fff" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/></svg>')}
+.talk .member{background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 1.8 3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z" fill="%2356b6d8" stroke="%2306171b" stroke-width="1.2" stroke-linejoin="round"/></svg>')}
