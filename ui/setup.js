@@ -13,10 +13,10 @@ export const STATE = {off: 'не подключён', wait: 'подключаю�
 export const none = state => ['off', 'bad'].includes(state);
 export const site = (id, region) => id === 'donatepay' ? SERVICES[id].get.replace('.ru', '.' + region) : SERVICES[id].get;
 const askKey = id => `Скопируйте «${SERVICES[id].key}» на сайте, остальное сделаю сам`;
-/** The program watches the clipboard while he copies the key on the site: there is nothing to paste and nothing to see. */
+/** The program watches the clipboard while he copies the key on the site. Whoever has copied it before pastes it into KeyField. */
 export const catchKey = (id, region) => { window.open(site(id, region), '_blank'); run('keyCatch', {service: id, region}); };
 
-/** A key goes from the clipboard straight to the program: there is no field for it, so there is nothing to show on a stream. on: he is at it, Ctrl+V works too. done(): the program has taken it. */
+/** A key goes from the clipboard to the program and is never shown: there is nothing to give away on a stream. on: he is at it, Ctrl+V works too. done(): the program has taken it. */
 export function useKey(id, {region, on, done}) {
   const about = SERVICES[id], [three, setThree] = useState([]), next = about.three?.findIndex((_, i) => !three[i]);
   const connect = async key => { const ok = await run('connect', {service: id, ...key}); if (ok || about.three) { setThree([]); done?.(); } return ok; };
@@ -30,24 +30,29 @@ export function useKey(id, {region, on, done}) {
   const take = i => navigator.clipboard.readText().then(t => give(t, i), () => say({text: 'Нажмите Ctrl+V, чтобы вставить ключ'}));
   useEffect(() => { if (!on) setThree([]); }, [on]);
   useEffect(() => { if (!on) return; const paste = e => { if (e.target.matches?.('input,textarea')) return; e.preventDefault(); give(e.clipboardData.getData('text')); }; addEventListener('paste', paste); return () => removeEventListener('paste', paste); }, [on, region, three]);
-  return {three, next, take};
+  return {three, next, take, give};
+}
+/** The field for a key shows dots instead of letters. A pasted key goes off at once, the button with an empty field takes what is copied. */
+export function KeyField({id, give, take, main}) {
+  const field = useRef(), send = e => { e?.preventDefault(); const t = field.current.value; field.current.value = ''; if (t.trim()) give(t); else take(); };
+  return html`<form class="key-field" onSubmit=${send}><input ref=${field} type="password" autocomplete="off" placeholder=${SERVICES[id].key ? `Вставьте «${SERVICES[id].key}»` : 'Вставьте ключ'} aria-label=${`Ключ ${SERVICES[id].name}`} onInput=${e => { if (/^insertFrom(Paste|Drop)/.test(e.inputType)) send(); }} /><button class=${main ? 'main' : ''}><${Icon} n="plug" />Подключить</button></form>`;
 }
 /** The three keys of Patreon, one after another. */
 export const Three = ({id, three, next, take}) => SERVICES[id].three.map((name, i) => html`<li key=${name}><span>Скопируйте «${name}»</span><button type="button" class=${i === next ? 'main' : three[i] ? 'has' : ''} title=${three[i] ? 'Вставить заново' : ''} disabled=${i > next && !three[i]} onClick=${() => take(i)}><${Icon} n=${three[i] ? 'check' : 'copy'} />${three[i] ? 'Есть' : 'Вставить'}</button></li>`);
 
 export function Service({id, s}) {
   const about = SERVICES[id], now = s.services[id], [adding, setAdding] = useState(false), [region, setRegion] = useState(now.region ?? 'ru'), row = useRef(), off = none(now.state);
-  const easy = s.window && about.get && !about.three, caught = easy && s.catching === id, stop = () => setAdding(false), key = useKey(id, {region, on: adding, done: stop});
+  const easy = s.window && about.get && !about.three, caught = easy && s.catching === id, stop = () => setAdding(false), key = useKey(id, {region, on: off && (adding || caught), done: stop});
   useEffect(() => { if (adding) row.current.scrollIntoView({block: 'nearest'}); }, [adding]);
   const regions = id === 'donatepay' && html`<${Segments} label="Сайт DonatePay" list=${{ru: 'donatepay.ru', eu: 'donatepay.eu'}} now=${region} pick=${setRegion} />`;
   const step = text => html`<li><span>${text}</span><a href=${site(id, region)} target="_blank"><${Icon} n="open" />Открыть сайт</a></li>`;
-  return html`<div class=${`set service ${caught && off ? 'catch' : ''}`} ref=${row}><i class=${`lamp ${now.state}`}></i><p><b>${about.name}</b><small>${caught && off ? askKey(id) : now.state === 'bad' ? now.note : `${about.gives ?? 'Донаты'}: ${STATE[now.state]}`}</small></p>
+  return html`<div class=${`set service ${caught && off ? 'catch' : ''}`} ref=${row}><i class=${`lamp ${now.state}`}></i><p><b>${about.name}</b><small>${caught && off ? askKey(id) : now.state === 'bad' ? now.note : `${about.gives ?? 'Донаты'}: ${STATE[now.state]}${now.note ? `. ${now.note}` : ''}`}</small></p>
     <div class="by">${!off ? html`<button type="button" onClick=${() => run('disconnect', {service: id})}>Отключить</button>` : caught ? html`<button type="button" onClick=${() => run('keyStop')}>Отмена</button>` : adding ? html`<button type="button" onClick=${stop}>Отмена</button>`
       : html`${easy && regions}<button type="button" class="main" onClick=${() => easy ? catchKey(id, region) : setAdding(true)}>Подключить</button>`}</div>
-    ${off && caught && html`<p class="hint">На сайте ключ виден, поэтому не открывайте его на стриме.</p>`}
+    ${off && caught && html`<${KeyField} id=${id} main=${true} ...${key} /><p class="hint">Здесь ключ не покажется. На сайте он виден, поэтому не открывайте сайт на стриме.</p>`}
     ${off && adding && html`<ol class="steps">${regions && html`<li><span>Выберите свой сайт</span>${regions}</li>`}
       ${about.three ? html`${step('Откройте свой ключ на сайте')}<${Three} id=${id} ...${key} />`
-        : html`${about.get ? step(`Скопируйте на сайте «${about.key}»`) : html`<li><span>Ключ даёт поддержка Boosty, скопируйте его</span></li>`}<li><span>Вернитесь сюда</span><button type="button" class="main" onClick=${() => key.take()}><${Icon} n="copy" />Вставить</button></li>`}</ol>
+        : html`${about.get ? step(`Скопируйте на сайте «${about.key}»`) : html`<li><span>Ключ даёт поддержка Boosty, скопируйте его</span></li>`}<li><${KeyField} id=${id} main=${true} ...${key} /></li>`}</ol>
       <p class="hint">Здесь ключ не покажется никогда. ${about.get ? 'На сайте он виден, поэтому открывайте сайт' : 'В письме он виден, поэтому открывайте письмо'}, пока экран не на стриме.</p>`}</div>`;
 }
 
@@ -75,6 +80,7 @@ export function Links({s, guide}) {
   return html`<${Row} name="Подключить по шагам" hint="С картинками, по одному делу на экран"><button type="button" class="main" onClick=${guide}><${Icon} n="gift" />Начать</button></${Row}>
     <h3 class="link-part">Ключи<small>общие для Кортика и Китрока</small></h3>${Object.keys(SERVICES).map(id => html`<${Service} key=${id} id=${id} s=${s} />`)}
     ${Object.entries(NAMES).map(([who, name]) => html`<h3 class="link-part" key=${who}>Чат: ${name}${s.who === who && html`<small>сейчас выбран</small>`}</h3><${Channels} s=${s} who=${who} line=${line} />`)}
+    <${Row} name="Super Chat с YouTube" hint="Сам идёт в сбор и на аукцион" />
     <${Row} name="Проверка чата" hint="Сообщение появится в чате на сценах"><button type="button" onClick=${testChat}><${Icon} n="chat" />Прислать пробное</button></${Row}>`;
 }
 

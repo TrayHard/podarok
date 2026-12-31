@@ -1,7 +1,7 @@
 // The gift: the first start leads him by the hand, one thing at a time. The same step mends OBS later.
 import {html, useEffect, useRef, useState, Icon, IconButton, Segments, Toast, plural, run, say} from './lib.js';
 import {NAMES} from './board.js';
-import {Channels, SERVICES, Three, catchKey, none, site, talks, useKey} from './setup.js';
+import {Channels, KeyField, SERVICES, Three, catchKey, none, site, talks, useKey} from './setup.js';
 
 const LINE = {donationalerts: 'DonationAlerts', donatepay: 'DonatePay', chat: 'Чат', names: 'Имена', obs: 'OBS'}, ORDER = ['gift', 'inside', ...Object.keys(LINE), 'ready'];
 const PLACE = 'gong-guide', kept = () => { try { return JSON.parse(localStorage[PLACE]); } catch { return {}; } }; // he may close the program half way
@@ -98,17 +98,17 @@ const Hidden = ({live}) => html`<p class=${`hidden ${live ? 'live' : ''}`}><${Ic
 const Big = ({n = 'check', wait, name, text}) => html`<div class=${`big-state ${wait ? 'wait' : n === 'check' ? 'fine' : ''}`} role="status"><i>${!wait && html`<${Icon} n=${n} />`}</i><b>${name}</b>${text && html`<p>${text}</p>`}</div>`;
 function Key({id, s, nav}) {
   const about = SERVICES[id], now = s.services[id], {state} = now, [region, setRegion] = useState(now.region ?? 'ru'), [went, setWent] = useState(false), found = id === 'donationalerts' && s.obs.found?.donationalerts, live = s.obs.live;
-  const off = none(state), waits = off && (s.window ? s.catching === id : went), key = useKey(id, {region, on: waits}), latest = useRef(); latest.current = s.catching === id;
+  const off = none(state), waits = off && (s.window ? s.catching === id : went), key = useKey(id, {region, on: off}), latest = useRef(); latest.current = s.catching === id;
   useEffect(() => () => { if (latest.current) run('keyStop'); }, []); // the clipboard is watched only while he looks at this
   const open = () => { setWent(true); if (s.window) catchKey(id, region); else window.open(site(id, region), '_blank'); }, {why, ways} = KEYS[id], bad = state === 'bad' && now.note;
   if (!off) return html`<${Page} nav=${nav} title=${about.name} main=${FORWARD(nav)}>${state === 'on' ? html`<${Big} name=${found ? 'Уже подключил' : 'На связи'} text=${found ? 'Ключ нашёлся в вашем OBS, делать ничего не нужно' : 'Донаты будут приходить в программу'} />`
-    : state === 'lost' ? html`<${Big} n="warn" name="Нет связи с сайтом" text="Пробую снова сам. Проверьте интернет или идите дальше" />` : html`<${Big} wait=${true} name=${found ? 'Нашёл ключ в вашем OBS, подключаю' : 'Поймал ключ, подключаю'} />`}</${Page}>`;
+    : state === 'lost' ? html`<${Big} n="warn" name="Нет связи с сайтом" text=${`${now.note ? `${now.note}. ` : ''}Пробую снова сам, можно идти дальше`} />` : html`<${Big} wait=${true} name=${found ? 'Нашёл ключ в вашем OBS, подключаю' : 'Ключ принят, подключаю'} text=${`${now.note ? `${now.note}. ` : ''}Можно идти дальше, закончу сам`} />`}</${Page}>`;
   const change = r => { setRegion(r); setWent(false); if (s.catching === id) run('keyStop'); };
   return html`<${Page} nav=${nav} title=${about.name} text=${why} main=${live ? {text: 'Позже', act: nav.next} : {text: waits ? 'Открыть сайт ещё раз' : `Открыть ${about.name}`, icon: 'open', act: open, soft: waits}}
       more=${[{text: 'Не пользуюсь', act: nav.never}, live ? {text: `Открыть ${about.name}`, icon: 'open', act: open} : {text: 'Позже', act: nav.next}]}>
     ${id === 'donatepay' && html`<div class="which"><span>Ваш сайт</span><${Segments} label="Сайт DonatePay" list=${{ru: 'donatepay.ru', eu: 'donatepay.eu'}} now=${region} pick=${change} /></div>`}
     <ol class="ways">${ways('donatepay.' + region).map(([picture, name, text, kind]) => html`<li key=${name}>${picture}<b>${name}</b><small class=${kind}>${text}</small></li>`)}</ol>
-    <div class=${`catching ${waits ? 'on' : ''} ${bad ? 'bad' : ''}`} role="status"><i>${bad && !waits && html`<${Icon} n="warn" />`}</i><p><b>${bad ? `${bad}.` : waits ? 'Жду ключ.' : 'Вставлять никуда не нужно.'}</b> ${bad ? `Скопируйте «${about.key}» ещё раз, целиком` : waits ? 'Скопируете на сайте, и я подключу сам' : 'Скопируете на сайте, и программа поймает ключ сама'}</p>${waits && html`<button type="button" onClick=${() => key.take()}>Уже скопировал</button>`}</div>
+    <div class=${`catching ${waits ? 'on' : ''} ${bad ? 'bad' : ''}`} role="status"><i>${bad && !waits && html`<${Icon} n="warn" />`}</i><p><b>${bad ? `${bad}.` : waits ? 'Жду ключ.' : 'Ключ уже скопирован?'}</b> ${bad ? 'Скопируйте его ещё раз, целиком' : waits ? 'Скопируете, и я подключу сам' : 'Вставьте его сюда'}</p><${KeyField} id=${id} ...${key} /></div>
     <${Hidden} live=${live} /></${Page}>`;
 }
 
@@ -118,7 +118,7 @@ function Chat({s, nav}) {
   const lamps = ['twitch', 'youtube'].map(from => talks(from, s.chat.state[from]).lamp), title = lamps.includes('on') || lamps.includes('rest') && !lamps.includes('wait') && !lamps.includes('lost') ? 'Чат уже подключён' : lamps.includes('lost') ? 'Чат пока без связи' : 'Подключаю чат';
   return html`<${Page} nav=${nav} title=${title} text="Проверьте, что каналы ваши. Входить никуда не нужно." main=${{text: 'Всё верно', icon: 'check', act: nav.next}} more=${[{text: 'Позже', act: nav.next}]}>
     <ul class="both">${Object.entries(NAMES).map(([who, name]) => html`<li key=${who} class=${who}><h3><img src=${who === 'kortik' ? 'art/face.webp' : 'art/kitrok.webp'} alt="" />${name}</h3><${Channels} s=${s} who=${who} line=${line} brief=${true} /></li>`)}</ul>
-    <p class="hint">«Ждёт эфира» это нормально: у YouTube чат появляется вместе со стримом.</p></${Page}>`;
+    <p class="hint">«Ждёт эфира» это нормально: у YouTube чат появляется вместе со стримом. Super Chat оттуда сам идёт в сбор и на аукцион.</p></${Page}>`;
 }
 
 // ---------- the names on the scenes ----------

@@ -20,6 +20,7 @@ export const newState = () => ({
   leader: null, gift: null, // gift: the last time a new leader added minutes
   timer: {length: 10 * MINUTE, left: 10 * MINUTE, endsAt: null, done: false},
   lots: [], donations: [], wheel: null, previous: null, lastTx: {},
+  superchats: null, // the last ones that are counted; null: the chat of YouTube has never been read
 });
 
 export class Auction {

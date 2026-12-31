@@ -150,7 +150,8 @@ dialog.setup{width:min(74rem,95vw);height:min(43rem,94vh);max-height:none}.colum
 
 /* what the program is joined to */
 .channel{width:12.5rem;height:2.8rem;padding:0 .9rem;border:0;border-radius:.75rem;background:#0000004d;box-shadow:inset 0 0 0 1px #ffffff2b;cursor:text}.channel::placeholder{color:var(--soft)}.lamp.rest{background:#68d391;opacity:.6}
-.catch>p small{color:var(--text)}.catch .lamp,.ticks .busy i{width:1.6rem;height:1.6rem;margin:0 -.8rem 0 0;background:none;border:.2rem solid #ffffff2b;border-top-color:var(--gold);border-radius:50%;animation:round 1.1s linear infinite}.catch>.hint{flex:1 0 100%;margin:-.5rem 0 .3rem 1.8rem}
+.catch>p small{color:var(--text)}.catch .lamp,.ticks .busy i{width:1.6rem;height:1.6rem;margin:0 -.8rem 0 0;background:none;border:.2rem solid #ffffff2b;border-top-color:var(--gold);border-radius:50%;animation:round 1.1s linear infinite}.catch>.hint{flex:1 0 100%;margin:0 0 .3rem 1.8rem}
+.key-field{display:flex;gap:.6rem}.key-field input{flex:1;min-width:0;height:2.9rem;padding:0 1rem;border:0;border-radius:.75rem;background:var(--deep);box-shadow:inset 0 0 0 1px #ffffff2b;cursor:text}.key-field input::placeholder{color:var(--soft)}.key-field input:focus{outline:2px solid var(--gold);outline-offset:-2px}.key-field button{flex:none;display:flex;align-items:center;gap:.5rem;height:2.9rem;padding:0 1.1rem;border-radius:.75rem;font-size:1.15rem;font-weight:750;white-space:nowrap}.catch>.key-field{flex:1 0 calc(100% - 1.8rem);margin-left:1.8rem}.steps .key-field{flex:1}
 
 /* the first start: the program joins itself to OBS */
 dialog.start{width:min(66rem,94vw);max-height:94vh}.start .sheet{padding:2.2rem 2.4rem 2.4rem;overflow:auto}

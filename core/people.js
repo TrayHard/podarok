@@ -26,7 +26,10 @@ export function People(saved, save) {
   return {
     all,
     /** For the scenes. fresh: came less than a day ago. */
-    levels: (now = Date.now()) => LEVELS.map(l => ({name: l.name, icon: l.icon, names: all().filter(p => p.level === l.icon && !p.hidden).map(p => ({name: p.name, fresh: now - (state.seen[p.id] ?? 0) < DAY}))})).filter(l => l.names.length),
+    levels(now = Date.now()) {
+      const list = all().filter(p => !p.hidden), came = p => now - (state.seen[p.id] ?? 0) < DAY, many = list.filter(came).length * 2 > list.length; // a whole list written in today is not news
+      return LEVELS.map(l => ({name: l.name, icon: l.icon, names: list.filter(p => p.level === l.icon).map(p => ({name: p.name, fresh: !many && came(p)}))})).filter(l => l.names.length);
+    },
     /** The whole list of a service. The first one is not news. */
     took(from, list, now = Date.now()) { const first = !state.last[from]; for (const p of list) state.seen[p.id] ??= first ? 0 : now; state.last[from] = list.map(p => ({...p, name: short(p.name)})); save(state); },
     forget(from) { delete state.last[from]; save(state); },

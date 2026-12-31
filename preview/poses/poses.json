@@ -1,0 +1,146 @@
+[
+ {
+  "file": "headphones.webp",
+  "name": "В наушниках",
+  "who": "kortik",
+  "w": 500,
+  "h": 441,
+  "cut": [
+   "bottom"
+  ],
+  "look": "left"
+ },
+ {
+  "file": "smirk.webp",
+  "name": "С прищуром",
+  "who": "kortik",
+  "w": 372,
+  "h": 322,
+  "cut": [
+   "bottom"
+  ],
+  "look": "front"
+ },
+ {
+  "file": "shrug-smile.webp",
+  "name": "Ну такое",
+  "who": "kortik",
+  "w": 518,
+  "h": 411,
+  "cut": [
+   "bottom"
+  ],
+  "look": "front"
+ },
+ {
+  "file": "puzzled.webp",
+  "name": "Растерянный",
+  "who": "kortik",
+  "w": 495,
+  "h": 408,
+  "cut": [
+   "bottom"
+  ],
+  "look": "left"
+ },
+ {
+  "file": "sad-blue.webp",
+  "name": "Грустный",
+  "who": "kortik",
+  "w": 541,
+  "h": 405,
+  "cut": [
+   "bottom",
+   "right"
+  ],
+  "look": "front"
+ },
+ {
+  "file": "head-in-hands.webp",
+  "name": "Схватился за голову",
+  "who": "kortik",
+  "w": 501,
+  "h": 378,
+  "cut": [
+   "bottom"
+  ],
+  "look": "right"
+ },
+ {
+  "file": "hood-shock.webp",
+  "name": "В шоке",
+  "who": "kortik",
+  "w": 654,
+  "h": 525,
+  "cut": [
+   "bottom",
+   "right"
+  ],
+  "look": "left"
+ },
+ {
+  "file": "hood-scheming.webp",
+  "name": "Коварный план",
+  "who": "kortik",
+  "w": 560,
+  "h": 455,
+  "cut": [
+   "bottom"
+  ],
+  "look": "left"
+ },
+ {
+  "file": "scratching.webp",
+  "name": "Чешет затылок",
+  "who": "kortik",
+  "w": 409,
+  "h": 446,
+  "cut": [
+   "left",
+   "bottom"
+  ],
+  "look": "right"
+ },
+ {
+  "file": "mug.webp",
+  "name": "С кружкой",
+  "who": "kortik",
+  "w": 487,
+  "h": 478,
+  "cut": [
+   "bottom"
+  ],
+  "look": "left"
+ },
+ {
+  "file": "birthday.webp",
+  "name": "Именинник",
+  "who": "kortik",
+  "w": 492,
+  "h": 556,
+  "cut": [
+   "bottom"
+  ],
+  "look": "front"
+ },
+ {
+  "file": "fedora.webp",
+  "name": "В шляпе",
+  "who": "kitrok",
+  "w": 472,
+  "h": 541,
+  "cut": [],
+  "look": "right"
+ },
+ {
+  "file": "pumpkin.webp",
+  "name": "Тыква",
+  "who": "kortik",
+  "w": 754,
+  "h": 546,
+  "cut": [
+   "bottom"
+  ],
+  "look": "front"
+ }
+]
